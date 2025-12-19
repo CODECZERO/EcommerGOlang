@@ -1,0 +1,10 @@
+-- name: ListProducts :many
+SELECT * FROM products;
+
+-- name: FindProductById :one
+SELECT * FROM products WHERE id=$1;
+
+-- name: CreateProduct :one
+INSERT INTO products (iteam_name, price_in_centers, quantity)
+VALUES ($1, $2, $3)
+RETURNING *;
